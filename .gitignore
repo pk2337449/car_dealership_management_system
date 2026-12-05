@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+*.env
+*.env.local
+*.env.*
+backend/.env
+
+# Private Documentation & Log Files
+DEVELOPMENT_LOG.docx
+DEVELOPMENT_LOG_CLOUD.docx
+*chat_history*
+*CHAT_HISTORY*
+*_LOG.md
+*.pdf
+
+
+
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+node_modules/
+dist/
+.DS_Store
+
