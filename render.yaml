@@ -1,16 +1,21 @@
 services:
   - type: web
     name: srs-dealership-backend
-    env: python
+    runtime: docker
     region: singapore
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn -w 2 -k uvicorn.workers.UvicornWorker app.main:app
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /healthz
+    numInstances: 1
+    disk:
+      name: drivehub-data
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
-      - key: DATABASE_URL
-        sync: false
+      - key: SQLITE_PATH
+        value: /var/data/drivehub.db
       - key: SECRET_KEY
-        generateValue: true
+        sync: false
       - key: ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES

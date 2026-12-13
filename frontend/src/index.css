@@ -49,19 +49,6 @@ h1, h2, h3, h4, .font-display {
   color: #0f172a;
 }
 
-/* Form input base */
-.dh-input {
-  background: #ffffff;
-  border: 1px solid #d6d3d1;
-  transition: all 0.2s ease;
-}
-
-.dh-input:focus {
-  border-color: #0f172a;
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.08);
-  outline: none;
-}
-
 /* Autofill styling for dark/cinematic inputs */
 input:-webkit-autofill,
 input:-webkit-autofill:hover, 

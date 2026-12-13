@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, ShoppingBag, User, Phone, MapPin, FileText, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { X, ShoppingBag, User, Phone, MapPin, FileText, CheckCircle2, AlertCircle } from 'lucide-react';
 import { formatINR } from '../utils/currency';
 
 const PurchaseModal = ({ isOpen, onClose, onSubmit, vehicle }) => {
@@ -58,7 +58,7 @@ const PurchaseModal = ({ isOpen, onClose, onSubmit, vehicle }) => {
         note: formData.note.trim(),
         quantity: Number(formData.quantity) || 1,
       });
-    } catch (err) {
+    } catch {
       setError('An error occurred during submission.');
     } finally {
       setSubmitting(false);

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useCallback, useState, useEffect, useContext } from 'react';
 import Navbar from './components/Navbar';
 import FilterBar from './components/FilterBar';
 import VehicleCard from './components/VehicleCard';
@@ -7,13 +7,12 @@ import RestockModal from './components/RestockModal';
 import AuthModal from './components/AuthModal';
 import ProfileModal from './components/ProfileModal';
 import PurchaseModal from './components/PurchaseModal';
-import LandingPage from './components/LandingPage';
 import ContactSection from './components/ContactSection';
 import AuthContext from './context/AuthContext';
 import { getApiBase } from './utils/api';
 import { sortVehicles } from './utils/sort';
 import { formatINR } from './utils/currency';
-import { Car, PlusCircle, AlertCircle, CheckCircle2, ShieldCheck, ArrowUp, Award, Layers, Lock, LogIn } from 'lucide-react';
+import { Car, PlusCircle, AlertCircle, CheckCircle2, ArrowUp } from 'lucide-react';
 
 const API_BASE = getApiBase();
 
@@ -32,11 +31,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 250) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
+      setShowScrollTop(window.scrollY > 250);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -46,7 +41,6 @@ function App() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
 
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isRestockModalOpen, setIsRestockModalOpen] = useState(false);
@@ -68,7 +62,7 @@ function App() {
    * Connected to: Backend GET /api/vehicles & GET /api/vehicles/search endpoints
    * Requires: User JWT Bearer Token, Filter state (search, category, min_price, max_price)
    */
-  const fetchVehicles = async () => {
+  const fetchVehicles = useCallback(async () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
@@ -95,11 +89,11 @@ function App() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filters, token]);
 
   useEffect(() => {
     fetchVehicles();
-  }, [filters, token]);
+  }, [fetchVehicles]);
 
   const handleFilterChange = (key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -114,8 +108,6 @@ function App() {
       sort: 'default',
     });
   };
-
-
 
   const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
   const [vehicleToPurchase, setVehicleToPurchase] = useState(null);
@@ -156,11 +148,10 @@ function App() {
         const errData = await res.json();
         showToast(errData.detail || 'Purchase failed.', 'error');
       }
-    } catch (err) {
+    } catch {
       showToast('Network error during purchase.', 'error');
     }
   };
-
 
   /**
    * API CALL: Creates a new vehicle (POST) or updates an existing vehicle (PUT) in inventory.
@@ -197,7 +188,7 @@ function App() {
         const errData = await res.json();
         showToast(errData.detail || 'Operation failed.', 'error');
       }
-    } catch (err) {
+    } catch {
       showToast('Network error saving vehicle.', 'error');
     }
   };
@@ -228,7 +219,7 @@ function App() {
         const errData = await res.json();
         showToast(errData.detail || 'Restock failed.', 'error');
       }
-    } catch (err) {
+    } catch {
       showToast('Network error during restock.', 'error');
     }
   };
@@ -257,7 +248,7 @@ function App() {
         const errData = await res.json();
         showToast(errData.detail || 'Delete failed.', 'error');
       }
-    } catch (err) {
+    } catch {
       showToast('Network error deleting vehicle.', 'error');
     }
   };
@@ -295,8 +286,6 @@ function App() {
     handleDelete(vehicleId);
   };
 
-
-
   return (
     <div className="min-h-screen flex flex-col font-sans relative">
       {/* Toast Notification */}
@@ -319,22 +308,7 @@ function App() {
 
       {/* Navbar */}
       <Navbar
-        filters={filters}
-        onFilterChange={handleFilterChange}
-        onResetFilters={handleResetFilters}
         onOpenAuth={() => setIsAuthModalOpen(true)}
-        onOpenAddVehicle={() => {
-          if (!token) {
-            setIsAuthModalOpen(true);
-            showToast('Please log in to manage inventory.', 'error');
-            return;
-          }
-          if (user && user.role !== 'admin') {
-            showToast('Admin privileges required to manage inventory.', 'error');
-            return;
-          }
-          setActiveTab('admin');
-        }}
         onOpenProfile={() => setIsProfileModalOpen(true)}
         activeTab={activeTab}
         setActiveTab={setActiveTab}

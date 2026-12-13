@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, Save, Car, Shield } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { X, Save, Car } from 'lucide-react';
 
 const AdminModal = ({ isOpen, onClose, onSubmit, vehicleToEdit }) => {
   const [formData, setFormData] = useState({

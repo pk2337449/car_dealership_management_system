@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, PlusCircle, Layers } from 'lucide-react';
 
 const RestockModal = ({ isOpen, onClose, onSubmit, vehicle }) => {

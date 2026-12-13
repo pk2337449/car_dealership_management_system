@@ -1,6 +1,6 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import AuthContext from '../context/AuthContext';
-import { ShoppingCart, Edit, Trash2, PlusCircle, Calendar, Tag, ShieldCheck } from 'lucide-react';
+import { ShoppingCart, Edit, Trash2, PlusCircle, Calendar, Tag } from 'lucide-react';
 import { formatINR } from '../utils/currency';
 
 const categoryImages = {

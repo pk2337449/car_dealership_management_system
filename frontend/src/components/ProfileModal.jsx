@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useContext } from 'react';
-import { X, User, Shield, Mail, Calendar, Key, CheckCircle2, ShoppingBag, Clock, PackageCheck } from 'lucide-react';
+import { useState, useEffect, useContext } from 'react';
+import { X, User, Shield, Mail, Key, CheckCircle2, ShoppingBag, Clock, PackageCheck } from 'lucide-react';
 import AuthContext from '../context/AuthContext';
+import { getApiBase } from '../utils/api';
 import { formatINR } from '../utils/currency';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+const API_BASE = getApiBase();
 
 const ProfileModal = ({ isOpen, onClose, user }) => {
   const { token } = useContext(AuthContext);
@@ -12,34 +13,28 @@ const ProfileModal = ({ isOpen, onClose, user }) => {
   const [loadingHistory, setLoadingHistory] = useState(false);
 
   useEffect(() => {
-    if (isOpen && token) {
-      fetchPurchaseHistory();
-    }
-  }, [isOpen, token]);
+    if (!isOpen || !token) return;
 
-  /**
-   * API CALL: Fetches user purchase history from the backend using the stored JWT authorization token.
-   * Connected to: Backend GET /api/purchases/me endpoint
-   * Requires: User JWT Bearer Token from AuthContext
-   */
-  const fetchPurchaseHistory = async () => {
-    setLoadingHistory(true);
-    try {
-      const res = await fetch(`${API_BASE}/purchases/me`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setPurchases(data);
-      } else {
-        setPurchases([]);
+    const fetchPurchaseHistory = async () => {
+      setLoadingHistory(true);
+      try {
+        const res = await fetch(`${API_BASE}/purchases/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setPurchases(data);
+        } else {
+          setPurchases([]);
+        }
+      } catch (err) {
+        console.error('Error fetching purchase history:', err);
+      } finally {
+        setLoadingHistory(false);
       }
-    } catch (err) {
-      console.error('Error fetching purchase history:', err);
-    } finally {
-      setLoadingHistory(false);
-    }
-  };
+    };
+    fetchPurchaseHistory();
+  }, [isOpen, token]);
 
   if (!isOpen || !user) return null;
 

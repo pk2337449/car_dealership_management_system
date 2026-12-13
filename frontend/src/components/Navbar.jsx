@@ -1,9 +1,9 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import AuthContext from '../context/AuthContext';
 import MobileNavMenu from './MobileNavMenu';
-import { Car, LogIn, LogOut, Menu, X, Sparkles, Shield } from 'lucide-react';
+import { Car, LogIn, LogOut, Menu, X, Shield } from 'lucide-react';
 
-const Navbar = ({ filters, onFilterChange, onResetFilters, onOpenAuth, onOpenProfile, onOpenAddVehicle, activeTab, setActiveTab }) => {
+const Navbar = ({ onOpenAuth, onOpenProfile, activeTab, setActiveTab }) => {
   const { user, logout } = useContext(AuthContext);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const username = user ? user.email.split('@')[0] : '';
@@ -134,7 +134,6 @@ const Navbar = ({ filters, onFilterChange, onResetFilters, onOpenAuth, onOpenPro
           initial={initial}
           onOpenAuth={onOpenAuth}
           onOpenProfile={onOpenProfile}
-          onOpenAddVehicle={onOpenAddVehicle}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           logout={logout}

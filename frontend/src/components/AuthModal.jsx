@@ -1,6 +1,6 @@
-import React, { useState, useContext, useEffect } from 'react';
+import { useState, useContext, useEffect } from 'react';
 import AuthContext from '../context/AuthContext';
-import { X, ArrowRight, Eye, EyeOff, Lock, Mail, Shield, AlertTriangle, Car, ArrowLeft } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Lock, Mail, AlertTriangle, Car, ArrowLeft } from 'lucide-react';
 
 const AuthModal = ({ isOpen, onClose, onSuccess }) => {
   const { login, register } = useContext(AuthContext);

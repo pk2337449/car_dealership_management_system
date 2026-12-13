@@ -1,5 +1,4 @@
-import React from 'react';
-import { Search, Filter, RotateCcw, ArrowUpDown, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { Filter, RotateCcw, ArrowUpDown, SlidersHorizontal } from 'lucide-react';
 
 const categories = ['All', 'Sedan', 'SUV', 'Truck', 'Electric', 'Coupe'];
 

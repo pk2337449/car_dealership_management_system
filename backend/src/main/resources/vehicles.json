@@ -1,0 +1,402 @@
+[
+  {
+    "maker": "Toyota",
+    "model": "Camry",
+    "year": 2023,
+    "category": "Sedan",
+    "price": 26420.0,
+    "quantity": 8
+  },
+  {
+    "maker": "Honda",
+    "model": "Civic",
+    "year": 2024,
+    "category": "Sedan",
+    "price": 23950.0,
+    "quantity": 12
+  },
+  {
+    "maker": "Honda",
+    "model": "Accord",
+    "year": 2023,
+    "category": "Sedan",
+    "price": 27295.0,
+    "quantity": 5
+  },
+  {
+    "maker": "Hyundai",
+    "model": "Elantra",
+    "year": 2024,
+    "category": "Sedan",
+    "price": 21625.0,
+    "quantity": 10
+  },
+  {
+    "maker": "Nissan",
+    "model": "Altima",
+    "year": 2023,
+    "category": "Sedan",
+    "price": 25730.0,
+    "quantity": 4
+  },
+  {
+    "maker": "BMW",
+    "model": "3 Series",
+    "year": 2024,
+    "category": "Sedan",
+    "price": 44500.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Mercedes-Benz",
+    "model": "C-Class",
+    "year": 2024,
+    "category": "Sedan",
+    "price": 46950.0,
+    "quantity": 2
+  },
+  {
+    "maker": "Audi",
+    "model": "A4",
+    "year": 2023,
+    "category": "Sedan",
+    "price": 40300.0,
+    "quantity": 6
+  },
+  {
+    "maker": "Lexus",
+    "model": "ES 350",
+    "year": 2024,
+    "category": "Sedan",
+    "price": 43190.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Subaru",
+    "model": "Legacy",
+    "year": 2023,
+    "category": "Sedan",
+    "price": 24895.0,
+    "quantity": 0
+  },
+  {
+    "maker": "Toyota",
+    "model": "RAV4",
+    "year": 2024,
+    "category": "SUV",
+    "price": 28675.0,
+    "quantity": 15
+  },
+  {
+    "maker": "Honda",
+    "model": "CR-V",
+    "year": 2024,
+    "category": "SUV",
+    "price": 29500.0,
+    "quantity": 11
+  },
+  {
+    "maker": "Ford",
+    "model": "Explorer",
+    "year": 2023,
+    "category": "SUV",
+    "price": 36760.0,
+    "quantity": 7
+  },
+  {
+    "maker": "Jeep",
+    "model": "Grand Cherokee",
+    "year": 2024,
+    "category": "SUV",
+    "price": 40130.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Subaru",
+    "model": "Outback",
+    "year": 2024,
+    "category": "SUV",
+    "price": 28895.0,
+    "quantity": 9
+  },
+  {
+    "maker": "BMW",
+    "model": "X5",
+    "year": 2024,
+    "category": "SUV",
+    "price": 65200.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Mercedes-Benz",
+    "model": "GLE 350",
+    "year": 2024,
+    "category": "SUV",
+    "price": 62650.0,
+    "quantity": 2
+  },
+  {
+    "maker": "Audi",
+    "model": "Q7",
+    "year": 2023,
+    "category": "SUV",
+    "price": 59500.0,
+    "quantity": 5
+  },
+  {
+    "maker": "Hyundai",
+    "model": "Palisade",
+    "year": 2024,
+    "category": "SUV",
+    "price": 36400.0,
+    "quantity": 8
+  },
+  {
+    "maker": "Kia",
+    "model": "Telluride",
+    "year": 2024,
+    "category": "SUV",
+    "price": 36190.0,
+    "quantity": 0
+  },
+  {
+    "maker": "Ford",
+    "model": "F-150",
+    "year": 2024,
+    "category": "Truck",
+    "price": 36570.0,
+    "quantity": 14
+  },
+  {
+    "maker": "Chevrolet",
+    "model": "Silverado 1500",
+    "year": 2024,
+    "category": "Truck",
+    "price": 36800.0,
+    "quantity": 10
+  },
+  {
+    "maker": "RAM",
+    "model": "1500",
+    "year": 2024,
+    "category": "Truck",
+    "price": 39420.0,
+    "quantity": 6
+  },
+  {
+    "maker": "Toyota",
+    "model": "Tacoma",
+    "year": 2024,
+    "category": "Truck",
+    "price": 31500.0,
+    "quantity": 8
+  },
+  {
+    "maker": "GMC",
+    "model": "Sierra 1500",
+    "year": 2023,
+    "category": "Truck",
+    "price": 37700.0,
+    "quantity": 5
+  },
+  {
+    "maker": "Toyota",
+    "model": "Tundra",
+    "year": 2024,
+    "category": "Truck",
+    "price": 39965.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Nissan",
+    "model": "Frontier",
+    "year": 2023,
+    "category": "Truck",
+    "price": 29770.0,
+    "quantity": 7
+  },
+  {
+    "maker": "Ford",
+    "model": "Ranger",
+    "year": 2024,
+    "category": "Truck",
+    "price": 32670.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Chevrolet",
+    "model": "Colorado",
+    "year": 2024,
+    "category": "Truck",
+    "price": 29500.0,
+    "quantity": 0
+  },
+  {
+    "maker": "Jeep",
+    "model": "Gladiator",
+    "year": 2023,
+    "category": "Truck",
+    "price": 38775.0,
+    "quantity": 2
+  },
+  {
+    "maker": "Tesla",
+    "model": "Model Y",
+    "year": 2024,
+    "category": "Electric",
+    "price": 44990.0,
+    "quantity": 18
+  },
+  {
+    "maker": "Tesla",
+    "model": "Model 3",
+    "year": 2024,
+    "category": "Electric",
+    "price": 38990.0,
+    "quantity": 20
+  },
+  {
+    "maker": "Ford",
+    "model": "Mustang Mach-E",
+    "year": 2024,
+    "category": "Electric",
+    "price": 42995.0,
+    "quantity": 6
+  },
+  {
+    "maker": "Hyundai",
+    "model": "IONIQ 5",
+    "year": 2024,
+    "category": "Electric",
+    "price": 41800.0,
+    "quantity": 7
+  },
+  {
+    "maker": "Kia",
+    "model": "EV6",
+    "year": 2024,
+    "category": "Electric",
+    "price": 42600.0,
+    "quantity": 5
+  },
+  {
+    "maker": "Rivian",
+    "model": "R1T",
+    "year": 2024,
+    "category": "Electric",
+    "price": 69900.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Lucid",
+    "model": "Air Pure",
+    "year": 2024,
+    "category": "Electric",
+    "price": 69900.0,
+    "quantity": 2
+  },
+  {
+    "maker": "BMW",
+    "model": "i4",
+    "year": 2024,
+    "category": "Electric",
+    "price": 52200.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Audi",
+    "model": "e-tron GT",
+    "year": 2024,
+    "category": "Electric",
+    "price": 106500.0,
+    "quantity": 1
+  },
+  {
+    "maker": "Porsche",
+    "model": "Taycan",
+    "year": 2024,
+    "category": "Electric",
+    "price": 92500.0,
+    "quantity": 0
+  },
+  {
+    "maker": "Ford",
+    "model": "Mustang GT",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 42495.0,
+    "quantity": 6
+  },
+  {
+    "maker": "Chevrolet",
+    "model": "Corvette Stingray",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 68300.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Porsche",
+    "model": "911 Carrera",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 114400.0,
+    "quantity": 2
+  },
+  {
+    "maker": "Porsche",
+    "model": "718 Cayman",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 68300.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Toyota",
+    "model": "GR Supra",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 46440.0,
+    "quantity": 5
+  },
+  {
+    "maker": "BMW",
+    "model": "M4 Coupe",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 79100.0,
+    "quantity": 2
+  },
+  {
+    "maker": "Nissan",
+    "model": "Z Performance",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 52310.0,
+    "quantity": 3
+  },
+  {
+    "maker": "Lexus",
+    "model": "LC 500",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 99800.0,
+    "quantity": 1
+  },
+  {
+    "maker": "Dodge",
+    "model": "Challenger R/T",
+    "year": 2023,
+    "category": "Coupe",
+    "price": 41300.0,
+    "quantity": 4
+  },
+  {
+    "maker": "Subaru",
+    "model": "BRZ",
+    "year": 2024,
+    "category": "Coupe",
+    "price": 30195.0,
+    "quantity": 7
+  }
+]

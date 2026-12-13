@@ -1,7 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import React from 'react';
-import App from '../App';
 import AuthContext from '../context/AuthContext';
 import PurchaseModal from '../components/PurchaseModal';
 import ProfileModal from '../components/ProfileModal';

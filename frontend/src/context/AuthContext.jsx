@@ -1,7 +1,7 @@
-import React, { createContext, useState, useEffect } from 'react';
+import { createContext, useMemo, useState, useEffect } from 'react';
 import { getApiBase } from '../utils/api';
 
-export const AuthContext = createContext({
+const AuthContext = createContext({
   user: null,
   token: null,
   login: async () => {},
@@ -25,99 +25,48 @@ const parseJwt = (token) => {
         .join('')
     );
     return JSON.parse(jsonPayload);
-  } catch (e) {
+  } catch {
     return null;
   }
 };
 
+async function submitCredentials(action, email, password) {
+  const res = await fetch(`${getApiBase()}/auth/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    const fallback = action === 'login' ? 'Login failed' : 'Registration failed';
+    throw new Error(data.detail || fallback);
+  }
+  return data;
+}
+
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem('token') || null);
-  const [user, setUser] = useState(() => {
-    const savedToken = localStorage.getItem('token');
-    if (savedToken) {
-      const payload = parseJwt(savedToken);
-      if (payload && payload.exp * 1000 > Date.now()) {
-        return {
-          email: payload.sub,
-          role: payload.role,
-          id: payload.id,
-        };
-      }
-    }
-    return null;
-  });
-
-  useEffect(() => {
-    if (token) {
-      const payload = parseJwt(token);
-      if (payload && payload.exp * 1000 > Date.now()) {
-        setUser({
-          email: payload.sub,
-          role: payload.role,
-          id: payload.id,
-        });
-      } else {
-        logout();
-      }
-    } else {
-      setUser(null);
-    }
+  const user = useMemo(() => {
+    const payload = token && parseJwt(token);
+    if (!payload || !(payload.exp * 1000 > Date.now())) return null;
+    return { email: payload.sub, role: payload.role, id: payload.id };
   }, [token]);
 
-  const API_BASE = getApiBase();
+  useEffect(() => {
+    if (token && !user) {
+      localStorage.removeItem('token');
+      setToken(null);
+    }
+  }, [token, user]);
 
-  /**
-   * API CALL: Sends user login credentials to backend and saves received JWT access token.
-   * Connected to: Backend POST /api/auth/login endpoint, AuthModal form
-   * Requires: User email and password strings
-   */
   const login = async (email, password) => {
-    const res = await fetch(`${API_BASE}/auth/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || 'Login failed');
-    }
-
-    const data = await res.json();
+    const data = await submitCredentials('login', email, password);
     localStorage.setItem('token', data.access_token);
-    
-    // Parse payload and update state immediately upon successful response
-    const payload = parseJwt(data.access_token);
-    if (payload) {
-      setUser({
-        email: payload.sub,
-        role: payload.role,
-        id: payload.id,
-      });
-    }
     setToken(data.access_token);
     return data;
   };
 
-  /**
-   * API CALL: Sends new user registration details to backend for account creation.
-   * Connected to: Backend POST /api/auth/register endpoint, AuthModal form
-   * Requires: User email and password (role is securely assigned by backend)
-   */
-  const register = async (email, password) => {
-    const res = await fetch(`${API_BASE}/auth/register`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || 'Registration failed');
-    }
-
-    return await res.json();
-  };
+  const register = (email, password) => submitCredentials('register', email, password);
 
   /**
    * Clears saved token from local storage and resets user authentication state.
@@ -127,7 +76,6 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     localStorage.removeItem('token');
     setToken(null);
-    setUser(null);
   };
 
   return (

@@ -1,5 +1,4 @@
-import React from 'react';
-import { LogIn, LogOut, ShieldCheck, User as UserIcon, PlusCircle, Car } from 'lucide-react';
+import { LogIn, LogOut, PlusCircle, Car } from 'lucide-react';
 
 const MobileNavMenu = ({
   user,
@@ -7,7 +6,6 @@ const MobileNavMenu = ({
   initial,
   onOpenAuth,
   onOpenProfile,
-  onOpenAddVehicle,
   activeTab,
   setActiveTab,
   logout,

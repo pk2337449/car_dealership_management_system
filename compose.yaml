@@ -1,0 +1,20 @@
+name: drivehub
+services:
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PORT: "8000"
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in the root .env file}
+      SQLITE_PATH: /var/data/drivehub.db
+      ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+    volumes:
+      - drivehub-data:/var/data
+
+volumes:
+  drivehub-data:
+    name: drivehub-data
