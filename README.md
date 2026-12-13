@@ -43,6 +43,7 @@ Open Vite's printed address. The local API defaults to http://localhost:8000/api
 
 | Variable | Purpose |
 |---|---|
+| SEED_INVENTORY | Defaults to true. Set false before startup for an empty catalog or data transfer. |
 | SQLITE_PATH | SQLite file path. Defaults to ./drivehub.db locally and /var/data/drivehub.db in Docker. |
 | SECRET_KEY | Required HS256 signing secret of at least 32 bytes. Preserve it across deployments. |
 | ALGORITHM | HS256 |
@@ -63,7 +64,7 @@ See [frontend checks](frontend/README.md) for unit tests and Chrome.
 
 ## Deploy
 
-The backend image includes SQLite JDBC and the [schema](backend/src/main/resources/schema.sql). The first start creates missing tables. Deploy one API instance with a writable, persistent directory at `/var/data`. Users, vehicles and orders share `/var/data/drivehub.db`. The directory also holds SQLite journal files. Keep the same disk and signing key across releases. Leave the demo profile disabled.
+The backend image includes SQLite JDBC and the [schema](backend/src/main/resources/schema.sql). The first start creates missing tables. An unused catalog automatically receives the 50 bundled vehicles. This creates no user accounts. Existing stock and intentional deletions survive restarts on the same disk. Deploy one API instance with a writable, persistent directory at `/var/data`. Users, vehicles and orders share `/var/data/drivehub.db`. The directory also holds SQLite journal files. Keep the same disk and signing key across releases. Leave the demo profile disabled.
 
 ### Render and Vercel
 
@@ -85,7 +86,7 @@ curl -fsS http://127.0.0.1:8000/healthz
 
 ### Backups and existing data
 
-Use SQLite's online backup API or the SQLite CLI .backup command to create a consistent backup. Keep backups off the application disk and test recovery on a separate file. Check PRAGMA integrity_check and PRAGMA foreign_key_check before switching to a restored file. A fresh volume starts empty. Follow the [release checklist](MIGRATION_PLAN.md) when transferring existing records.
+Use SQLite's online backup API or the SQLite CLI .backup command to create a consistent backup. Keep backups off the application disk and test recovery on a separate file. Check PRAGMA integrity_check and PRAGMA foreign_key_check before switching to a restored file. A fresh volume loads the bundled inventory by default. Follow the [release checklist](MIGRATION_PLAN.md) when transferring existing records.
 
 ## Screenshots
 

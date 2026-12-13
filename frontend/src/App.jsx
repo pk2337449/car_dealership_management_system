@@ -19,6 +19,7 @@ const API_BASE = getApiBase();
 function App() {
   const { token, user } = useContext(AuthContext);
   const [vehicles, setVehicles] = useState([]);
+  const [catalogError, setCatalogError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [activeTab, setActiveTab] = useState('catalog');
@@ -64,6 +65,7 @@ function App() {
    */
   const fetchVehicles = useCallback(async () => {
     setLoading(true);
+    setCatalogError(false);
     try {
       const params = new URLSearchParams();
       if (filters.search) params.append('q', filters.search);
@@ -78,13 +80,13 @@ function App() {
       const headers = token ? { Authorization: `Bearer ${token}` } : {};
       const res = await fetch(endpoint, { headers });
 
-      if (res.ok) {
-        const data = await res.json();
-        setVehicles(data);
-      } else {
-        setVehicles([]);
-      }
+      if (!res.ok) throw new Error('Catalog request failed with HTTP ' + res.status);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('Unexpected catalog response');
+      setVehicles(data);
+      setCatalogError(false);
     } catch (err) {
+      setCatalogError(true);
       console.error('Error fetching vehicles:', err);
     } finally {
       setLoading(false);
@@ -492,6 +494,13 @@ function App() {
                 <p className="mt-4 text-sm text-stone-500">
                   Loading inventory...
                 </p>
+              </div>
+            ) : catalogError ? (
+              <div role="alert" className="bg-white border border-stone-200 rounded-xl p-8 text-center my-8">
+                <p>Couldn’t load the vehicle catalog.</p>
+                <button onClick={fetchVehicles} className="mt-4 px-5 py-2 bg-slate-900 text-white rounded-lg">
+                  Retry
+                </button>
               </div>
             ) : vehicles.length === 0 ? (
               <div className="bg-white border border-stone-200 rounded-xl p-12 text-center my-8 max-w-md mx-auto shadow-sm">

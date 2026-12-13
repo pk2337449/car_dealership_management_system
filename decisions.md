@@ -111,3 +111,18 @@ This entry supersedes the earlier decision to keep parallel services. The reques
 ## Repository publication
 
 - Publish the reviewed migration to origin/main. Include the inventory fixtures and schema. Keep the populated local SQLite file, journal files, build outputs and private environment settings excluded.
+
+## Deployment planning · 13 December 2026
+
+- Created DEPLOYMENT_PLAN.md for the source at 33941b4. Recommend a single Render Docker service with a persistent SQLite disk and a Vercel frontend. Treat production initialization as a release blocker. The existing demo profile creates known credentials. Keep the local database private and plan a separate production bootstrap. This planning step does not deploy or provision services.
+
+## Render startup diagnosis · 13 December 2026
+
+- Tested the packaged backend at 33941b4 with PORT=10000 and a temporary SQLite file. Without SECRET_KEY the process exited with status 1 and a missing placeholder error. With a temporary valid key the health endpoint succeeded. The screenshot ends before the exception, so the remote cause is unconfirmed. Leave the port and signing requirements unchanged pending the actual exception.
+
+## Live catalog repair · 13 December 2026
+
+- The deployed Vercel bundle supplied the bare Render origin with a trailing slash. The resulting //vehicles request returned 400. The working /api/vehicles route returned an empty array. Normalize the origin or API URL in frontend/src/utils/api.js and distinguish loading failures from empty results.
+- Replace Demo.java with CatalogInitializer.java. Load the 50 bundled listings transactionally on first use, including a fresh Render file. Check SQLite's AUTOINCREMENT history so deleting all listings deliberately leaves the catalog empty. Keep user creation exclusive to the explicit local demo profile. Allow SEED_INVENTORY=false for imports.
+- Add API URL and retry coverage in App.test.jsx and inventory checks in WorkflowTest.java. Publish the tested fix to main with user approval. Keep the database and credentials private.
+- Verified 17 Java checks and 21 frontend tests, lint and a production build with the live Vercel setting. Chrome routed the corrected /api/vehicles request to the local JAR and rendered 46 available and four sold-out vehicles, with no demo accounts in the fresh database. Updated the guides and deployment checklist.

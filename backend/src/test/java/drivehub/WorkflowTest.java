@@ -236,4 +236,23 @@ class WorkflowTest {
         for (String url : List.of("/docs","/redoc","/docs/oauth2-redirect"))
             mvc.perform(get(url)).andExpect(status().isOk());
     }
+
+    @Autowired CatalogInitializer initializer;
+
+    @Test void catalogLoadsOnceWithoutCreatingDemoUsers() throws Exception {
+        db.update("delete from users");
+        db.update("delete from vehicles");
+        db.update("delete from sqlite_sequence where name='vehicles'");
+        initializer.run();
+        assertThat(db.queryForObject("select count(*) from users",Integer.class)).isZero();
+        assertThat(db.queryForObject("select sum(quantity) from vehicles",Integer.class)).isEqualTo(280);
+        mvc.perform(get("/api/vehicles")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(50));
+        db.update("update vehicles set quantity=0 where id=1");
+        initializer.run();
+        assertThat(db.queryForObject("select quantity from vehicles where id=1",Integer.class)).isZero();
+        db.update("delete from vehicles");
+        initializer.run();
+        assertThat(db.queryForObject("select count(*) from vehicles",Integer.class)).isZero();
+    }
 }

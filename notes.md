@@ -14,3 +14,9 @@
 Run `./mvnw clean verify` from backend/. DatabaseTest covers cent rounding and WorkflowTest creates its own temporary database. It exercises authorization, checkout, concurrent purchases, failed inserts, restocking, history isolation and API documentation.
 
 The browser test requires a disposable demo file. Follow [frontend instructions](frontend/README.md). Configure VITE_API_BASE_URL at build time for deployed environments. The health endpoint confirms application availability. Fetch inventory as a separate database check.
+
+## Catalog startup
+
+CatalogInitializer imports vehicles.json when SQLite has no vehicle rows, prior vehicle IDs or order history. Existing customer accounts are preserved. For an empty catalog or external import set SEED_INVENTORY=false. An entirely new disk gets the original inventory, so use persistent storage to keep edits and purchases.
+
+The client accepts the bare service origin or an API URL. A failed request shows a retry button. Check /api/vehicles for an empty array before diagnosing a missing inventory.

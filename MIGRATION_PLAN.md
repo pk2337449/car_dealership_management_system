@@ -12,7 +12,7 @@ The single service lives in backend/. Maven builds an executable Java 21 Spring 
 
 ## Data transfer checklist
 
-A fresh file starts empty. No existing customer records have been moved. When replacing an existing database with populated tables, rehearse these steps using a private export before switching traffic.
+Set SEED_INVENTORY=false before starting with an empty file for data transfer. No existing customer records have been moved. When replacing an existing database with populated tables, rehearse these steps using a private export before switching traffic.
 
 1. Back up the source, confirm a restore and pause writes for the final export. Use a separate target file created with the [SQLite schema](backend/src/main/resources/schema.sql).
 2. Import users, vehicles and purchase_history in that order with foreign keys enabled. Preserve explicit IDs, bcrypt hashes, roles, buyer fields, notes and null vehicle links. Convert UTC timestamps to ISO text ending in Z, and convert decimal USD unit prices to integer cents for price_cents and price_at_purchase_cents.
@@ -30,3 +30,5 @@ Use the [deployment requirements](README.md#deploy) for Render or self-hosted Do
 - [ ] Drain writes, deploy one Java service, smoke-test customer and admin workflows and monitor errors. If rollback is needed, preserve orders already committed to the database.
 
 Changing repository configuration does not deploy a cloud service. See [local setup](README.md) and [testing instructions](frontend/README.md).
+
+See the [deployment plan](DEPLOYMENT_PLAN.md) for staging, initial inventory, production launch and rollback.

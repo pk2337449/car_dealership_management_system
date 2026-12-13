@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import VehicleCard from '../components/VehicleCard';
 import Navbar from '../components/Navbar';
 import AuthContext from '../context/AuthContext';
 import App from '../App';
+import { getApiBase } from '../utils/api';
 
 describe('VehicleCard Component', () => {
   const sampleVehicle = {
@@ -94,3 +95,28 @@ describe('App Unauthenticated State', () => {
   });
 });
 
+
+describe('Production inventory', () => {
+  it.each(['', '/', '/api', '/api/'])('normalizes the service URL ending in "%s"', (suffix) => {
+    vi.stubEnv('VITE_API_BASE_URL', 'https://pw-dealership.onrender.com' + suffix);
+    try {
+      expect(getApiBase() + '/vehicles').toBe('https://pw-dealership.onrender.com/api/vehicles');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('offers a retry for an HTTP error and shows an empty catalog only after success', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce({ok: false, status: 400})
+      .mockResolvedValueOnce({ok: true, json: async () => []}));
+    try {
+      render(<App />);
+      fireEvent.click(await screen.findByRole('button', {name: 'Retry'}));
+      expect(await screen.findByText('No Vehicles Found')).toBeInTheDocument();
+    } finally {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    }
+  });
+});

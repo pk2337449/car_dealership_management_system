@@ -26,7 +26,7 @@ All Java classes below live in backend/src/main/java/drivehub.
 | Input and Errors | Validate requests and render JSON detail fields |
 | Inventory | Public queries, stock updates and admin mutations |
 | Purchases | Checkout transaction and customer history |
-| Demo | One-time local fixture loading under the demo profile |
+| CatalogInitializer | Initial inventory on fresh SQLite files and optional local demo accounts |
 
 ## HTTP reference
 
