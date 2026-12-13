@@ -1,5 +1,9 @@
 # DriveHub migration decisions
 
+[Live catalog](https://pw-dealership.vercel.app/) · [Current deployment](DEPLOYMENT_PLAN.md) · [Architecture](guidebook.md)
+
+This journal is chronological. Earlier entries describe intermediate designs. Use the deployment guide for current settings.
+
 ## 2026-12-13 · Scope and tooling
 
 - Created MIGRATION_PLAN.md first to inventory the API and define release gates. Created this decisions.md journal next. Entries cover project files and decisions. Generated build outputs and temporary tooling are excluded.
@@ -130,3 +134,9 @@ This entry supersedes the earlier decision to keep parallel services. The reques
 ## Live site link
 
 - Verified the public Vercel page title and linked the catalog at the top of README.md. Use the Render skip directive for this documentation-only push to avoid restarting the free SQLite instance.
+
+## Documentation refresh · 13 December 2026
+
+- Updated seven companion guides with the live service addresses, catalog initialization rules and database visibility limits. Preserved the original migration history.
+- The Render logs later confirmed that the signing configuration failed validation in Identity. After the deployment recovered, the live catalog fix in 8a455eb displayed 46 available and four sold-out listings. These counts describe that check and can change with inventory.
+- Verified HTTP 200 for the public frontend, health, vehicles, Swagger UI and OpenAPI document. These checks do not establish that a persistent disk is mounted or that customer records survive a restart.

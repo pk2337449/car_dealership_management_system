@@ -1,5 +1,7 @@
 # DriveHub engineering notes
 
+[Live catalog](https://pw-dealership.vercel.app/) · [API health](https://pw-dealership.onrender.com/healthz) · [Vehicle API](https://pw-dealership.onrender.com/api/vehicles)
+
 ## SQLite storage
 
 - [schema.sql](backend/src/main/resources/schema.sql) ships in the JAR. Startup creates missing tables and indexes. Existing tables require an explicit migration when their structure changes.
@@ -8,6 +10,21 @@
 - Store USD unit prices in integer cents. The API exposes decimal dollar amounts. The React client performs the INR conversion. Timestamps use UTC ISO text, with receipt ID as the secondary sort key.
 - Each connection enables foreign keys and a ten-second busy timeout. WAL allows readers during writes. Immediate transactions reserve the writer before stock is read. Keep transactions short because writes to different vehicles still compete for the same writer.
 - A receipt retains its historical unit price. The current vehicle name comes from a left join. Deleting a vehicle clears its receipt link and preserves the order.
+
+## Inspect local data
+
+From the repository root, run these read-only queries with the SQLite CLI. Substitute your actual file if you set `SQLITE_PATH` or used the demo filename. The local file contains only local activity. It does not receive purchases from Vercel.
+
+```sh
+sqlite3 -readonly -header -column backend/drivehub.db <<'SQL'
+SELECT id, role, created_at FROM users ORDER BY id;
+SELECT id, user_id, vehicle_id, quantity,
+       quantity * price_at_purchase_cents AS total_cents, purchased_at
+FROM purchase_history ORDER BY purchased_at DESC, id DESC LIMIT 20;
+SQL
+```
+
+To see your own live orders, sign in on the live site and open **Profile → Purchase History**. The inventory dashboard has no global order or user list. For an authorized production audit, inspect a private, consistent backup of the server database. Keep it out of Git.
 
 ## Verification
 

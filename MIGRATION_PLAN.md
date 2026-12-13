@@ -1,14 +1,17 @@
 # DriveHub Java migration and release checklist
 
+[Live catalog](https://pw-dealership.vercel.app/) · [Deployment checklist](DEPLOYMENT_PLAN.md) · [Decision journal](decisions.md)
+
 ## Repository cutover completed on 13 December 2026
 
-The single service lives in backend/. Maven builds an executable Java 21 Spring Boot JAR. Render uses backend/Dockerfile and the existing service name. The React client keeps its API contract. Spring Boot initializes a file-backed SQLite database. See the [decision journal](decisions.md) for the implementation history.
+The single service lives in backend/. Maven builds an executable Java 21 Spring Boot JAR. The deployment configuration uses `backend/Dockerfile`. The live Render service is `pw-dealership`. The React client keeps its API contract. Spring Boot initializes a file-backed SQLite database. See the [decision journal](decisions.md) for the implementation history.
 
 - [x] Consolidate source, Maven wrapper, demo data, API documentation and tests under backend/.
 - [x] Remove redundant runtimes, dependency files, environments and comparison scripts.
 - [x] Configure one deployment manifest with externally managed signing and database settings.
-- [x] Verify a clean package against a temporary SQLite database. All 16 Java checks ran and passed.
+- [x] Verify a clean package against a temporary SQLite database. The catalog release passed 17 Java checks and 21 frontend tests.
 - [x] Run the built React client against the executable JAR in Chrome. Login, reload, checkout, history and admin restock passed.
+- [x] Verify the [live inventory response](https://pw-dealership.onrender.com/api/vehicles) and catalog after the URL and initialization fix. The browser displayed all 50 original listings.
 
 ## Data transfer checklist
 
@@ -29,6 +32,4 @@ Use the [deployment requirements](README.md#deploy) for Render or self-hosted Do
 - [ ] Measure latency, connections and stock consistency under representative traffic. Rehearse rollback with an immutable release artifact.
 - [ ] Drain writes, deploy one Java service, smoke-test customer and admin workflows and monitor errors. If rollback is needed, preserve orders already committed to the database.
 
-Changing repository configuration does not deploy a cloud service. See [local setup](README.md) and [testing instructions](frontend/README.md).
-
-See the [deployment plan](DEPLOYMENT_PLAN.md) for staging, initial inventory, production launch and rollback.
+A push to `main` can trigger deployments. Check the selected Git revision in both hosting dashboards. See [local setup](README.md#start-locally) and [frontend checks](frontend/README.md#checks).

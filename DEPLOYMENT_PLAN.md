@@ -1,12 +1,14 @@
 # DriveHub deployment plan
 
-**Release decision** — Ready for a staging rehearsal. Hold production until the first administrator can be initialized without demo accounts, and a restore and redeploy have passed.
+[Live catalog](https://pw-dealership.vercel.app/) · [API health](https://pw-dealership.onrender.com/healthz) · [Vehicle API](https://pw-dealership.onrender.com/api/vehicles) · [Swagger UI](https://pw-dealership.onrender.com/docs)
 
-The proposed topology is Vercel for the React build, one Render Docker web service in Singapore for Spring Boot, and a 1 GB disk mounted at /var/data for SQLite. Render requires paid compute for a persistent disk. Only the running instance can access that disk. Schedule a short maintenance window because disk-backed redeploys interrupt service. Review costs before provisioning. See [Render persistent disks](https://render.com/docs/disks).
+**The catalog is live.** Vercel serves the frontend and the Render service `pw-dealership` serves the API. Before accepting real orders, confirm persistent storage, private admin access and a successful restore. The last observed service was on Render’s free tier. A new SQLite file can restore the original listings while losing customer accounts, stock changes and orders.
+
+The [Blueprint](render.yaml) specifies a service named `srs-dealership-backend` in Singapore and a 1 GB disk at `/var/data`. The live service has a different name. Confirm the target service and mounted disk in Render before applying the Blueprint. Render requires paid compute for a persistent disk. Only the running instance can access that disk. Schedule a short maintenance window because disk-backed redeploys interrupt service. Review costs before provisioning. See [Render persistent disks](https://render.com/docs/disks).
 
 ## 1. Prepare a release candidate
 
-- [ ] Confirm whether the existing GitHub integrations have already deployed main. Record the current backend URL, frontend domain, release IDs and database location. Keep the current service available until the new installation passes staging. Review automatic deploy settings before pushing changes.
+- [ ] Compare the deployed commit in both dashboards with the intended revision on `main`. Record the current backend URL, frontend domain, release IDs and database location. Keep the current service available until the new installation passes staging. Review automatic deploy settings before pushing changes.
 - [ ] Decide whether this is a fresh catalog or a transfer of real records. The local backend/drivehub.db is ignored by Git. The image includes schema.sql and vehicles.json. Starting normally initializes missing tables and seeds a fresh catalog. Never enable the demo profile in production.
 - [ ] **Fresh catalog** — Confirm the 50 listings and 280 stock units in vehicles.json are intended for publication. CatalogInitializer imports these automatically without creating users. Provision a private owner account separately before enabling admin operations. Public signup creates customers only.
 - [ ] **Existing records** — Set SEED_INVENTORY=false before startup. Follow the [data transfer checklist](MIGRATION_PLAN.md#data-transfer-checklist) with a private backup. Reconcile customer IDs, roles, receipt counts, historical amounts and stock against the source. Validate owner access. Keep private databases out of Git and container images.
@@ -48,10 +50,10 @@ Use [render.yaml](render.yaml) from the reviewed GitHub revision. For an existin
 
 For a new service generate the key once with `openssl rand -hex 32` and store it in Render. The disk must be available when initializing the database. Build and pre-deploy jobs cannot access it. See [Render disk limitations](https://render.com/docs/disks#limitations-and-considerations).
 
-After deployment, copy the actual HTTPS service URL. Replace the sample host below.
+Run these read-only checks against the live API. For staging, substitute the staging origin.
 
 ```sh
-API_ORIGIN=https://your-service.onrender.com
+API_ORIGIN=https://pw-dealership.onrender.com
 curl -fsS "$API_ORIGIN/healthz"
 curl -fsS "$API_ORIGIN/api/vehicles"
 ```
@@ -62,11 +64,11 @@ Both requests must return 200. Check the catalog contents because the health rou
 
 Import the same GitHub repository. Select frontend as the root directory, Vite as the preset, Node 22, npm ci, npm run build and dist as the output directory. Keep [the SPA rewrite](frontend/vercel.json).
 
-Set VITE_API_BASE_URL to the verified backend origin followed by /api with no trailing slash. The current public API base is https://pw-dealership.onrender.com/api. Set Preview to the staging API and Production to the production API. Keep SECRET_KEY exclusively on the server. Build again after changing variables. See [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) and [Vercel environment variables](https://vercel.com/docs/environment-variables).
+Set VITE_API_BASE_URL to the verified backend origin followed by /api with no trailing slash. The current public API base is `https://pw-dealership.onrender.com/api`. Set Preview to the staging API and Production to the production API. Keep SECRET_KEY exclusively on the server. Build again after changing variables. See [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) and [Vercel environment variables](https://vercel.com/docs/environment-variables).
 
 Verify catalog, search, sorting, login, reload, profile, customer checkout and admin controls from the deployed preview. Check that browser requests reach the intended API and that cross-origin requests succeed.
 
-## 5. Go live and recover if needed
+## 5. Release updates and recover if needed
 
 - [ ] Before switching traffic, record the last working release, verify the backup and pause writes to the old system for any final transfer. Reconcile totals. Keep one active writer.
 - [ ] Promote the tested frontend and API together. Check health, inventory, login and order history on the public domain. Use controlled test records for any production write checks.

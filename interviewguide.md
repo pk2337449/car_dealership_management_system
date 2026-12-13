@@ -1,8 +1,18 @@
 # DriveHub interview guide
 
+[Live catalog](https://pw-dealership.vercel.app/) · [Architecture and API](guidebook.md) · [Engineering notes](notes.md)
+
 ## How did you replace the backend without rewriting React?
 
 I kept the API boundary fixed. React still sends JSON through fetch, reads snake_case fields and decodes the token in AuthContext. Spring MVC handles the same routes. The service maps SQLite integer IDs and cent amounts to the same public JSON fields.
+
+## Why did the live catalog show zero vehicles?
+
+The frontend appended `/vehicles` to an origin ending in a slash. That produced `//vehicles` and HTTP 400. The correct route returned HTTP 200 with an empty array because the new SQLite file had no stock. We fixed the URL resolver, separated request errors from empty results and added transactional inventory initialization. The browser check covered both available and sold-out vehicles.
+
+## Does the database sync across deployments?
+
+Each instance reads its own SQLite file. A persistent volume lets a replacement container reopen the same file. A fresh file can recreate the catalog from `vehicles.json`, but it cannot recover customer accounts or purchases. To prove persistence in staging, record a test receipt and stock count, redeploy, then verify both.
 
 ## Why choose JDBC?
 

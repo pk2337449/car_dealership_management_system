@@ -1,5 +1,7 @@
 # DriveHub architecture and API
 
+[Live catalog](https://pw-dealership.vercel.app/) · [Swagger UI](https://pw-dealership.onrender.com/docs) · [OpenAPI JSON](https://pw-dealership.onrender.com/openapi.json)
+
 The React client calls one Spring Boot application. Spring MVC handles HTTP, Spring Security authenticates users, and Spring JDBC binds parameters and maps SQLite rows to Java records. Embedded Tomcat serves the executable JAR.
 
 ```mermaid
@@ -13,6 +15,12 @@ flowchart LR
   Inventory --> DB
   Purchases --> DB
 ```
+
+## Where data lives
+
+Vercel hosts the React build. Its API calls go to `https://pw-dealership.onrender.com/api`. Spring Boot reads the SQLite file configured on that server. Running the same code locally opens a separate file. There is no database sync between the two environments.
+
+The [vehicle list](https://pw-dealership.onrender.com/api/vehicles) is public. Signed-in customers can open **Profile → Purchase History** to view their own receipts. Administrators manage stock. The API has no endpoint for browsing all users or all orders. See [local inspection](notes.md#inspect-local-data) for development queries.
 
 ## Source map
 

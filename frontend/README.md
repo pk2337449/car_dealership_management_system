@@ -1,5 +1,7 @@
 # DriveHub frontend
 
+[Live catalog](https://pw-dealership.vercel.app/) · [Vehicle API](https://pw-dealership.onrender.com/api/vehicles) · [Backend setup](../README.md#start-locally)
+
 React 19, Vite and Tailwind serve the dealership UI. Use Node 22. Start the [Spring Boot service](../README.md) on port 8000 first.
 
 ```sh
@@ -7,7 +9,19 @@ npm ci
 npm run dev
 ```
 
-Set VITE_API_BASE_URL before building for a different API host. Include /api and omit the trailing slash.
+## API configuration
+
+[The API resolver](src/utils/api.js) uses `VITE_API_BASE_URL` at build time. It accepts a service origin or an explicit API path and removes trailing slashes.
+
+| Environment | API base |
+|---|---|
+| Local development | `http://localhost:8000/api` |
+| Vercel Production | `https://pw-dealership.onrender.com/api` |
+| Preview | Set an isolated staging API explicitly |
+
+Without an override, non-local hosts use the live API. Rebuild after changing the Vercel setting. Never put the signing key in a client variable.
+
+If the catalog shows **Retry**, inspect the request to `/api/vehicles`. A successful response containing `[]` means no listings were returned. See [catalog startup](../notes.md#catalog-startup) before changing any data.
 
 ## Checks
 
