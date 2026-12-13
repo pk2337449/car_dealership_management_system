@@ -1,4 +1,6 @@
-# DriveHub dealership
+# DriveHub Dealership
+
+**[Browse the live vehicle catalog](https://pw-dealership.vercel.app/)**
 
 DriveHub runs a Java 21 Spring Boot API in [backend/](backend/) with embedded SQLite and a React 19, Vite and Tailwind client in [frontend/](frontend/). The catalog supports search, sorting and INR price display. Customers can buy multiple vehicles and review their orders. Administrators can add, edit, restock and delete inventory.
 

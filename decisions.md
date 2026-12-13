@@ -126,3 +126,7 @@ This entry supersedes the earlier decision to keep parallel services. The reques
 - Replace Demo.java with CatalogInitializer.java. Load the 50 bundled listings transactionally on first use, including a fresh Render file. Check SQLite's AUTOINCREMENT history so deleting all listings deliberately leaves the catalog empty. Keep user creation exclusive to the explicit local demo profile. Allow SEED_INVENTORY=false for imports.
 - Add API URL and retry coverage in App.test.jsx and inventory checks in WorkflowTest.java. Publish the tested fix to main with user approval. Keep the database and credentials private.
 - Verified 17 Java checks and 21 frontend tests, lint and a production build with the live Vercel setting. Chrome routed the corrected /api/vehicles request to the local JAR and rendered 46 available and four sold-out vehicles, with no demo accounts in the fresh database. Updated the guides and deployment checklist.
+
+## Live site link
+
+- Verified the public Vercel page title and linked the catalog at the top of README.md. Use the Render skip directive for this documentation-only push to avoid restarting the free SQLite instance.
